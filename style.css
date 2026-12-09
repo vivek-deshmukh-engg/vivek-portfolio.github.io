@@ -302,3 +302,44 @@ footer {
   transition: transform 0.1s ease-out;
   transform: translate(-50%, -50%);
 }
+
+
+/* === Expanded project catalogue === */
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.project p {
+  color: #c7c7d1;
+  line-height: 1.55;
+  margin: 6px 0;
+}
+
+.project a,
+#projects > p a {
+  color: #5fe7f2;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.project a:hover,
+#projects > p a:hover {
+  text-decoration: underline;
+}
+
+.project strong {
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .project {
+    padding: 14px;
+  }
+}

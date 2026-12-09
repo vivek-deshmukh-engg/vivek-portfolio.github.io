@@ -1,32 +1,28 @@
 # Project Portfolio
 
-This file is the index for the engineering projects associated with this portfolio. Each entry distinguishes an existing repository from a project that still needs a dedicated public repository. Implementation claims should be updated only when supported by source code, diagrams, test logs, or demonstration evidence.
+This catalogue tracks the engineering projects and their current source-code status. The implementation descriptions below are limited to files currently present in the linked repositories. Planned hardware, trained models and unverified performance are not presented as completed work.
 
-## Existing public project repositories
+## Flagship project repositories
 
-| Project | Repository | Documentation status |
+| Project | Repository | Current source-code status |
 |---|---|---|
-| LandSpy Guard — remote surveillance and landmine-indication rover prototype | [LandSpy-Gurad](https://github.com/vivek-deshmukh-engg/LandSpy-Gurad) | Firmware and README exist. Repository name contains a typo; this is currently the source repository. |
-| Smart Vehicle Accident Detection and Alert System | [Smart-Vehicle-Accident-Detection-and-Alert-System-Using-IoT-and-Machine-Learning](https://github.com/vivek-deshmukh-engg/Smart-Vehicle-Accident-Detection-and-Alert-System-Using-IoT-and-Machine-Learning) | README, firmware, dashboard, report and presentation are present. Current checked-in firmware uses threshold/rule-based sensing; do not claim deployed ML inference unless a model pipeline is added. |
-| ESP32 Oscilloscope | [Oscilloscope-Using-ESP32](https://github.com/vivek-deshmukh-engg/Oscilloscope-Using-ESP32) | README, firmware, report, literature review, poster and conference material are present. |
-| Clap-Based Home Automation | [-Home-Automation-Using-Clap-detection](https://github.com/vivek-deshmukh-engg/-Home-Automation-Using-Clap-detection) | README and Arduino sketch are present. Threshold/signal-processing implementation; not a trained AI model. |
+| LandSpy Guard — remote inspection rover prototype | [LandSpy-Gurad](https://github.com/vivek-deshmukh-engg/LandSpy-Gurad) | Three separate ESP32 / ESP32-CAM sketches. GPS sketch includes recent-fix validation and edge-triggered event history. No AI explosive-detection model. |
+| NextRide — automotive black-box prototype | [NextRide-Automotive-Blackbox](https://github.com/vivek-deshmukh-engg/NextRide-Automotive-Blackbox) | ESP32 firmware, WebSocket dashboard, PlatformIO configuration, wiring, BOM, power notes and test plan. Threshold-based event logic; no trained ML model. Hardware compile/physical test not yet confirmed. |
+| Railway Track Monitoring | [AI-Railway-Track-Monitoring](https://github.com/vivek-deshmukh-engg/AI-Railway-Track-Monitoring) | Python CSV telemetry validation, per-node median/MAD anomaly baseline, CLI, unit tests and CI. No real railway dataset, sensor network or predictive-maintenance model. |
+| Semiconductor Wafer Defect Detection | [FPGA-Wafer-Defect-Detection](https://github.com/vivek-deshmukh-engg/FPGA-Wafer-Defect-Detection) | SystemVerilog grayscale threshold primitive, candidate counter, testbench, Python reference and CI. Not a trained wafer-defect classifier or PYNQ overlay. |
+| AI Smart Pothole Detection | [AI-Smart-Pothole-Detection](https://github.com/vivek-deshmukh-engg/AI-Smart-Pothole-Detection) | YOLO dataset validator, configurable training/inference scripts, detection CSV export, GPS matching and GeoJSON reporting, unit tests and CI. No dataset or trained weights bundled. |
 
-## Flagship projects requiring dedicated repositories
+## Other existing project repositories
 
-Create these repositories as **Public** on GitHub before adding project-specific source material:
+| Project | Repository | Current source-code status |
+|---|---|---|
+| Smart Vehicle Accident Detection | [Smart-Vehicle-Accident-Detection-and-Alert-System-Using-IoT-and-Machine-Learning](https://github.com/vivek-deshmukh-engg/Smart-Vehicle-Accident-Detection-and-Alert-System-Using-IoT-and-Machine-Learning) | Existing firmware, dashboard, report and presentation. Related source is being consolidated with NextRide; avoid presenting it as a separate project if it is the same implementation. |
+| ESP32 Oscilloscope | [Oscilloscope-Using-ESP32](https://github.com/vivek-deshmukh-engg/Oscilloscope-Using-ESP32) | Arduino sketch, README and academic report material. Measurement accuracy and sampling limitations should be documented. |
+| Clap-Based Home Automation | [-Home-Automation-Using-Clap-detection](https://github.com/vivek-deshmukh-engg/-Home-Automation-Using-Clap-detection) | Arduino sketch with microphone sampling, FIR smoothing, FFT energy threshold and relay toggling. Not a trained AI model. |
 
-1. **NextRide-Automotive-Blackbox** — AI-powered automotive black box for accident evidence and rapid response.
-2. **AI-Railway-Track-Monitoring** — distributed railway-track health monitoring and predictive-maintenance system.
-3. **FPGA-Wafer-Defect-Detection** — semiconductor silicon-wafer defect detection using FPGA.
-4. **AI-Smart-Pothole-Detection** — AI-based smart pothole detection.
+## Additional projects listed in the portfolio
 
-## LandSpy repository cleanup
-
-An empty public repository named [LandSpy-Guard](https://github.com/vivek-deshmukh-engg/LandSpy-Guard) already exists. The populated source repository is currently named LandSpy-Gurad. Recommended manual cleanup: rename the populated repository to LandSpy-Guard in GitHub Settings → General, then remove the empty duplicate only after confirming the renamed repository contains all required files and links. Do not delete either repository before verifying the migration.
-
-## Additional project entries listed on the portfolio website
-
-The website currently lists these projects. Create dedicated repositories only after collecting the corresponding source code, circuit diagrams, and test evidence:
+These projects should receive dedicated repositories only when their actual source code, hardware details and test evidence are available:
 
 - Automatic Water Level Controller
 - Environmental Monitoring
@@ -37,18 +33,22 @@ The website currently lists these projects. Create dedicated repositories only a
 - Step Counter
 - Border Defence Tank System
 
-The website also lists a car black-box project; consolidate it with NextRide if it is the same project rather than maintaining two repositories for one implementation.
+The Border Defence Tank System should be confirmed as distinct from LandSpy Guard before creating a separate repository. The car black-box entry should be consolidated with NextRide if it refers to the same implementation.
 
-## Documentation standard for every project
+## Repository naming note
 
-Each repository should contain:
+The populated LandSpy source repository is currently named `LandSpy-Gurad` (typo retained in its URL). An empty public repository named `LandSpy-Guard` also exists. Rename the populated repository through GitHub settings only after confirming the redirect and all external links; delete the empty duplicate only after verifying the renamed repository. Do not delete either repository prematurely.
 
-- README.md — concise overview, current implementation status, architecture, setup, usage, limitations, safety, and links.
-- docs/ — problem statement, objectives, system architecture, working principle, design decisions, test methodology, results, and future scope.
-- hardware/ — verified BOM, pin mapping, schematics, PCB files, and wiring notes where applicable.
-- software/ — source code, model code, firmware, scripts, and dependency manifests.
-- images/ — original project photographs, block diagrams, and screenshots with captions.
-- LICENSE — a license chosen by the project owner.
-- CONTRIBUTING.md — optional contribution and issue-reporting guidance.
+## Documentation and verification standard
 
-Do not upload credentials, private keys, personal data, or unlicensed research-paper PDFs. Do not invent accuracy, latency, detection range, test results, or AI capabilities. Mark unverified values as "not yet measured."
+Each project should contain, where applicable:
+
+- README with problem statement, implemented features, architecture, setup, usage, limitations and safety.
+- Source code and dependency manifests.
+- Hardware pin map, verified BOM, schematics and wiring notes.
+- Testbench/unit tests and reproducible commands.
+- Measured results with test setup, sample count and evidence.
+- Images, diagrams and demonstration material created by the project owner.
+- License selected by the project owner.
+
+Never publish Wi-Fi passwords, API keys, private keys, personal data or unlicensed research-paper PDFs. Never invent accuracy, latency, detection range, test results or AI capabilities. Mark unverified values as "not yet measured."
